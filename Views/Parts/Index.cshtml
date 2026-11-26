@@ -1,0 +1,77 @@
+﻿@model IEnumerable<PCBuffet.Models.Parts>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PartGroup)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PartName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PartBrand)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PartAmount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ImgName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsInCart)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsInWishList)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PartCost)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PartGroup)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PartName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PartBrand)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PartAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ImgName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsInCart)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsInWishList)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PartCost)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.PartsID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.PartsID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.PartsID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using PCBuffet.Models;
 using System.Diagnostics;
 
@@ -8,19 +9,36 @@ namespace PCBuffet.Controllers
     {
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
+        private PartsContext context {  get; set; }
+
+        public HomeController(PartsContext ctx) => context = ctx;
+
+        //public HomeController(ILogger<HomeController> logger)
+        //{
+            //_logger = logger;
+        //}
 
         public IActionResult Index()
         {
-            return View();
+            var Cart = new CartInfo();
+            var Wish = new WishListInfo();
+            return View((Cart, Wish));
         }
 
         public IActionResult CaseView() 
-        { 
-            return View();
+        {
+            var parts = context.Parts.ToList();
+            var cart = new CartInfo
+            {
+                NumbersOfParts = parts.Count(p => p.IsInCart)
+            };
+
+            var wish = new WishListInfo
+            {
+                itemCount = parts.Count(p => p.IsInWishList)
+            };
+
+            return View("~/Views/Home/CaseView.cshtml", (parts, cart, wish));
         }
 
         public IActionResult Privacy()

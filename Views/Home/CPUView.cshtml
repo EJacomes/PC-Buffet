@@ -1,0 +1,110 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model (List<Parts> parts, CartInfo cart, WishListInfo WL)
+
+@{
+    ViewData["Title"] = "CPU Page";
+}
+
+<style>
+    .case-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .case-card {
+        position: relative;
+        width: 260px;
+        height: 260px;
+        overflow: hidden;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+    .case-card img.case-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .case-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.78);
+        color: #ffffff;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 1rem;
+        gap: 0.35rem;
+    }
+
+    .case-card:hover .case-overlay,
+    .case-card:focus-within .case-overlay {
+        opacity: 1;
+    }
+</style>
+
+<nav class="navbar navbar-expand-md navbar-dark bg-primary bg-black fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">PC Buffet</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <nav class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="navbar-nav me-auto">
+                <a class="nav-item nav-link active" href="/CartView">
+                    <span class="fas fa-shopping-cart"></span>
+                    &nbsp;Cart&nbsp;
+                    <span class="badge badge-primary ms-2">@(Model.cart?.NumbersOfParts ?? 0)</span>
+                </a>
+                <a class="nav-item nav-link active" href="/WishListView">
+                    <span class="bi bi-heart-fill"></span>
+                    &nbsp;Wishlist&nbsp;
+                    <span class="badge badge-primary ms-2">@(Model.WL?.itemCount ?? 0)</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</nav>
+
+<div style="margin-top: 5rem;">
+    <h1>Please select a CPU for your custom PC</h1>
+
+    <div class="case-grid">
+        @foreach (var part in Model.parts)
+        {
+            if (part.PartGroup == "CPU")
+            {
+                <div class="case-card" tabindex="0">
+                    <img src="@Url.Content(part.ImgName)" alt="@part.PartName" class="CPU-image" />
+                    <div class="case-overlay">
+                        <div>@part.PartsID</div>
+                        <div>@part.PartName</div>
+                        <div>@part.PartBrand</div>
+                        <div>@part.PartCost</div>
+                        <div>@part.PartAmount</div>
+                        <div>
+                            <form asp-controller="CPU" asp-action="CPUCoolerView" method="post">
+                                <input type="hidden" name="id" value="@part.PartsID" />
+                                <button type="submit" class="btn btn-primary">Add to Cart</button>
+                            </form>
+
+                            <form asp-controller="CPU" asp-action="Wish2" method="post">
+                                <input type="hidden" name="id" value="@part.PartsID" />
+                                <button type="submit" class="btn btn-primary">Add to WishList</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
